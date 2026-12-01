@@ -1,0 +1,16 @@
+{
+  "name": "mis-pendientes",
+  "version": "1.0.0",
+  "description": "Aplicación web (PWA) para organizar tareas y fechas de entrega escolares.",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "empaquetar": "npm run build && node scripts/empaquetar.js"
+  },
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "html-minifier-terser": "^7.2.0",
+    "sharp": "^0.33.5",
+    "terser": "^5.36.0"
+  }
+}

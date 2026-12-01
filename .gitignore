@@ -1,0 +1,8 @@
+# Dependencias de Node (se reinstalan con "npm install")
+node_modules/
+
+# Paquete comprimido (se publica como Release en GitHub)
+*.zip
+
+# Archivos del sistema macOS
+.DS_Store

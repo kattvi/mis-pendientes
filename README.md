@@ -1,0 +1,131 @@
+# 📋 Mis Pendientes
+
+Aplicación web progresiva (**PWA**) para organizar tareas escolares y sus fechas de entrega.
+Proyecto del Reto 2 de la Unidad 2 (UVEG): **empaquetado, versionamiento y despliegue** de una aplicación web.
+
+**Versión actual:** `v1.0.0`
+
+---
+
+## ✨ Funciones
+
+- Agregar tareas con **materia** y **fecha de entrega**.
+- Avisos automáticos: etiqueta **"Vence hoy"** y **"Vencida"**.
+- Marcar tareas como hechas y filtrar por *Todas / Pendientes / Hechas*.
+- Las tareas se guardan en el navegador (`localStorage`); no requiere base de datos.
+- Diseño adaptable a celular y con **modo oscuro** automático.
+- **Funciona sin internet** gracias a un *Service Worker*.
+- Se puede **instalar** como app (manifest + íconos), lista para convertirse en app de Android en el futuro.
+
+## 🛠️ Tecnologías
+
+| Uso | Herramienta |
+|---|---|
+| Estructura, estilos y lógica | HTML5, CSS3 y JavaScript (sin frameworks) |
+| Minificación de CSS | [clean-css](https://github.com/clean-css/clean-css) |
+| Minificación de JavaScript | [Terser](https://terser.org/) |
+| Minificación de HTML | [html-minifier-terser](https://github.com/terser/html-minifier-terser) |
+| Optimización de imágenes | [sharp](https://sharp.pixelplumbing.com/) |
+| Control de versiones | Git + GitHub |
+| Servidor web | Apache HTTP Server |
+
+## 📁 Estructura del proyecto
+
+```
+mis-pendientes/
+├── src/                      ← Código fuente (legible, para desarrollar)
+│   ├── index.html
+│   ├── manifest.webmanifest  ← Datos para instalar la app (PWA)
+│   ├── sw.js                 ← Service Worker (modo sin internet)
+│   ├── css/styles.css
+│   ├── js/app.js
+│   └── img/                  ← Íconos e ilustraciones
+├── dist/                     ← Versión optimizada (la que se sube al servidor)
+│   ├── index.html
+│   ├── css/styles.min.css
+│   ├── js/app.min.js
+│   └── img/
+├── scripts/
+│   ├── build.js              ← Minifica y optimiza: src/ → dist/
+│   └── empaquetar.js         ← Comprime dist/ en un .zip
+├── package.json
+└── README.md
+```
+
+---
+
+## 1️⃣ Preparación de la aplicación (optimización y empaquetado)
+
+### 1.1 Organización de archivos
+Los archivos se separaron por tipo en las carpetas `css/`, `js/` e `img/`. El código original vive en `src/` y la versión lista para producción se genera en `dist/`.
+
+### 1.2 Optimización y minificación
+Se instalaron las herramientas con:
+
+```bash
+npm install
+```
+
+Y se generó la versión optimizada con:
+
+```bash
+npm run build
+```
+
+El script `scripts/build.js`:
+- **Minifica el CSS** (quita espacios, comentarios y reglas repetidas) → `styles.min.css`
+- **Minifica el JavaScript** (quita espacios y acorta nombres de variables) → `app.min.js`
+- **Minifica el HTML** y el `manifest`, y actualiza las rutas a los archivos `.min`
+- **Optimiza las imágenes PNG** reduciendo su paleta de colores y aplicando compresión máxima
+
+**Resultado:**
+
+| Archivo | Original | Optimizado | Ahorro |
+|---|---:|---:|---:|
+| css/styles.min.css | 4.99 KB | 3.42 KB | 31 % |
+| js/app.min.js | 6.03 KB | 3.65 KB | 40 % |
+| sw.js | 1.30 KB | 0.61 KB | 53 % |
+| index.html | 2.43 KB | 1.92 KB | 21 % |
+| manifest.webmanifest | 0.54 KB | 0.42 KB | 23 % |
+| img/icono-192.png | 3.72 KB | 1.16 KB | 69 % |
+| img/icono-512.png | 12.00 KB | 3.21 KB | 73 % |
+| img/icono.svg | 0.83 KB | 0.80 KB | 3 % |
+| img/vacio.png | 13.07 KB | 4.83 KB | 63 % |
+| **Total** | **44.91 KB** | **20.02 KB** | **55 %** |
+
+### 1.3 Empaquetado
+Se creó el paquete comprimido con:
+
+```bash
+npm run empaquetar
+```
+
+Esto genera **`mis-pendientes-v1.0.0.zip`** (14.28 KB) con el contenido de `dist/`, listo para descomprimirse en el servidor. El número de versión se toma de `package.json`.
+El paquete se publica en la sección **Releases** de este repositorio.
+
+---
+
+## 2️⃣ Versionamiento
+
+- El proyecto se controla con **Git** y se publicó en **GitHub**.
+- Cada cambio se registró con un *commit* descriptivo que explica **qué** se hizo.
+- Se siguió el **versionado semántico** (`MAYOR.MENOR.PARCHE`): la primera versión estable es `v1.0.0`.
+- Se creó la etiqueta (*tag*) `v1.0.0` y un **Release** con el paquete `.zip` adjunto.
+
+Historial de commits:
+
+```bash
+git log --oneline
+```
+
+---
+
+## ▶️ Cómo ejecutar el proyecto
+
+```bash
+git clone <URL-de-este-repositorio>
+cd mis-pendientes
+npm install
+npm run build        # genera dist/
+npm run empaquetar   # genera el .zip
+```

@@ -48,6 +48,8 @@ mis-pendientes/
 ├── scripts/
 │   ├── build.js              ← Minifica y optimiza: src/ → dist/
 │   └── empaquetar.js         ← Comprime dist/ en un .zip
+├── servidor/
+│   └── mis-pendientes.conf   ← Virtual Hosts de Apache (puertos y mapeo)
 ├── package.json
 └── README.md
 ```
@@ -117,6 +119,44 @@ Historial de commits:
 ```bash
 git log --oneline
 ```
+
+---
+
+## 3️⃣ Despliegue en servidor web (Apache)
+
+Se eligió **Apache HTTP Server 2.4**, que viene incluido en macOS.
+
+### 3.1 Despliegue del paquete
+El paquete `.zip` se descomprimió en una carpeta propia del servidor:
+
+```bash
+sudo mkdir -p /Library/WebServer/apps/mis-pendientes
+sudo unzip -o mis-pendientes-v1.0.0.zip -d /Library/WebServer/apps/mis-pendientes
+```
+
+### 3.2 Virtual Hosts, puertos y mapeo de directorios
+La configuración está en [`servidor/mis-pendientes.conf`](servidor/mis-pendientes.conf) y se copió a `/etc/apache2/other/`, carpeta que Apache carga automáticamente.
+
+| Virtual Host | Puerto | URL | Directorio en disco |
+|---|---|---|---|
+| `*:80` | 80 (definido en `httpd.conf`) | http://localhost/mis-pendientes | `/Library/WebServer/apps/mis-pendientes` (mediante `Alias`) |
+| `*:8080` | 8080 (`Listen 8080`) | http://localhost:8080 | `/Library/WebServer/apps/mis-pendientes` (como `DocumentRoot`) |
+
+- **`Alias /mis-pendientes`** mapea la ruta simulada de la URL a la carpeta del paquete.
+- **`<Directory>`** da permiso de lectura (`Require all granted`) y oculta el listado de archivos (`-Indexes`).
+- **`AddType application/manifest+json`** sirve el manifest de la PWA con el tipo correcto.
+- Cada Virtual Host tiene sus propios registros (*logs*) en `/var/log/apache2/`.
+
+### 3.3 Puesta en marcha
+
+```bash
+sudo cp servidor/mis-pendientes.conf /etc/apache2/other/
+sudo apachectl configtest   # Debe responder: Syntax OK
+sudo apachectl start
+sudo apachectl -S           # Muestra los Virtual Hosts y puertos activos
+```
+
+Después de editar la configuración se aplica con `sudo apachectl restart`.
 
 ---
 

@@ -1,0 +1,29 @@
+# =========================================================
+#  Configuración de OpenSSL para el certificado auto-firmado
+#  del dominio local  mispendientes.local
+#  Uso (desde la carpeta del proyecto):
+#    mkdir -p certificados
+#    openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 825 \
+#      -config servidor/openssl-mispendientes.cnf \
+#      -keyout certificados/mispendientes.local.key \
+#      -out certificados/mispendientes.local.crt
+# =========================================================
+
+[ req ]
+prompt             = no
+distinguished_name = dn
+x509_extensions    = extensiones
+
+[ dn ]
+C  = MX
+ST = Guanajuato
+O  = Mis Pendientes (proyecto escolar UVEG)
+CN = mispendientes.local
+
+[ extensiones ]
+# Los navegadores modernos exigen el nombre en "subjectAltName"
+subjectAltName         = DNS:mispendientes.local, DNS:www.mispendientes.local
+basicConstraints       = critical, CA:FALSE
+keyUsage               = critical, digitalSignature, keyEncipherment
+extendedKeyUsage       = serverAuth
+subjectKeyIdentifier   = hash

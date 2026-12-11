@@ -1,14 +1,17 @@
 /* =========================================================
    Service Worker de Mis Pendientes
-   Guarda una copia de los archivos de la app para que
-   funcione aunque no haya conexión a internet.
+   Guarda una copia de la interfaz (HTML, CSS, JS e imágenes)
+   para que abra más rápido. Los datos (/api) siempre se piden
+   al servidor para que estén actualizados.
    ========================================================= */
 
-const NOMBRE_CACHE = 'mis-pendientes-v1.0.0';
+const NOMBRE_CACHE = 'mis-pendientes-v2.0.0';
 
 const ARCHIVOS = [
   './',
   'index.html',
+  'aviso-privacidad.html',
+  'terminos.html',
   'css/styles.css',
   'js/app.js',
   'manifest.webmanifest',
@@ -43,6 +46,8 @@ self.addEventListener('activate', evento => {
 // Responde primero desde la caché y, si no está, la pide a la red
 self.addEventListener('fetch', evento => {
   if (evento.request.method !== 'GET') return;
+  // La API no se guarda en caché: siempre va al servidor
+  if (new URL(evento.request.url).pathname.includes('/api/')) return;
   evento.respondWith(
     caches.match(evento.request).then(respuesta => respuesta || fetch(evento.request))
   );

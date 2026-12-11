@@ -73,16 +73,19 @@ async function construir() {
   escribir('sw.js', sw.code);
   registrar('sw.js', 'sw.js');
 
-  // 5) HTML
-  const html = await minificarHTML(usarNombresMin(leer('index.html')), {
-    collapseWhitespace: true,
-    removeComments: true,
-    removeRedundantAttributes: true,
-    minifyCSS: true,
-    minifyJS: true
-  });
-  escribir('index.html', html);
-  registrar('index.html', 'index.html');
+  // 5) HTML (la app y las páginas legales)
+  const paginas = fs.readdirSync(SRC).filter(nombre => nombre.endsWith('.html'));
+  for (const pagina of paginas) {
+    const html = await minificarHTML(usarNombresMin(leer(pagina)), {
+      collapseWhitespace: true,
+      removeComments: true,
+      removeRedundantAttributes: true,
+      minifyCSS: true,
+      minifyJS: true
+    });
+    escribir(pagina, html);
+    registrar(pagina, pagina);
+  }
 
   // 6) Manifest (JSON sin espacios)
   const manifest = JSON.stringify(JSON.parse(leer('manifest.webmanifest')));

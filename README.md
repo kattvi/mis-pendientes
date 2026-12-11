@@ -1,9 +1,12 @@
 # 📋 Mis Pendientes
 
 Aplicación web progresiva (**PWA**) para organizar tareas escolares y sus fechas de entrega.
-Proyecto del Reto 2 de la Unidad 2 (UVEG): **empaquetado, versionamiento y despliegue** de una aplicación web.
+Proyecto de la Unidad 2 (UVEG):
 
-**Versión actual:** `v1.0.0`
+- **Reto 2 – `v1.0.0`:** empaquetado, versionamiento y despliegue de una aplicación web (secciones 1 a 3).
+- **Reto 3 – `v2.0.0`:** base de datos, *framework*, pruebas, dominio local con HTTPS, seguridad y documentos legales (sección 4 y [INSTALL.md](INSTALL.md)).
+
+**Versión actual:** `v2.0.0`
 
 ---
 
@@ -12,29 +15,42 @@ Proyecto del Reto 2 de la Unidad 2 (UVEG): **empaquetado, versionamiento y despl
 - Agregar tareas con **materia** y **fecha de entrega**.
 - Avisos automáticos: etiqueta **"Vence hoy"** y **"Vencida"**.
 - Marcar tareas como hechas y filtrar por *Todas / Pendientes / Hechas*.
-- Las tareas se guardan en el navegador (`localStorage`); no requiere base de datos.
+- Las tareas se guardan en **PostgreSQL** a través de una API REST hecha con **Express.js** (desde `v2.0.0`).
+- Sugerencias de materias ya registradas.
 - Diseño adaptable a celular y con **modo oscuro** automático.
-- **Funciona sin internet** gracias a un *Service Worker*.
+- **Aviso de Privacidad** y **Términos y Condiciones** enlazados en el pie de página.
+- Se sirve por **HTTPS** en `https://mispendientes.local` con encabezados de seguridad.
 - Se puede **instalar** como app (manifest + íconos), lista para convertirse en app de Android en el futuro.
 
 ## 🛠️ Tecnologías
 
 | Uso | Herramienta |
 |---|---|
-| Estructura, estilos y lógica | HTML5, CSS3 y JavaScript (sin frameworks) |
+| Estructura, estilos y lógica | HTML5, CSS3 y JavaScript |
+| Servidor y API REST | Node.js + **Express.js 5** |
+| Base de datos | **PostgreSQL 17** en Docker |
+| Seguridad y validación | **Helmet** y **express-validator** |
 | Minificación de CSS | [clean-css](https://github.com/clean-css/clean-css) |
 | Minificación de JavaScript | [Terser](https://terser.org/) |
 | Minificación de HTML | [html-minifier-terser](https://github.com/terser/html-minifier-terser) |
 | Optimización de imágenes | [sharp](https://sharp.pixelplumbing.com/) |
 | Control de versiones | Git + GitHub |
-| Servidor web | Apache HTTP Server |
+| Servidor web / HTTPS | Apache HTTP Server (proxy inverso con SSL/TLS) |
 
 ## 📁 Estructura del proyecto
 
 ```
 mis-pendientes/
+├── api/                      ← Servidor Express (v2.0.0)
+│   ├── servidor.js           ← Inicia Express, Helmet y archivos estáticos
+│   ├── db.js                 ← Conexión a PostgreSQL
+│   └── rutas/tareas.js       ← API REST de tareas y materias
+├── db/
+│   └── init.sql              ← Script de inicialización (tablas, índices, relación)
 ├── src/                      ← Código fuente (legible, para desarrollar)
 │   ├── index.html
+│   ├── aviso-privacidad.html
+│   ├── terminos.html
 │   ├── manifest.webmanifest  ← Datos para instalar la app (PWA)
 │   ├── sw.js                 ← Service Worker (modo sin internet)
 │   ├── css/styles.css
@@ -49,8 +65,13 @@ mis-pendientes/
 │   ├── build.js              ← Minifica y optimiza: src/ → dist/
 │   └── empaquetar.js         ← Comprime dist/ en un .zip
 ├── servidor/
-│   └── mis-pendientes.conf   ← Virtual Hosts de Apache (puertos y mapeo)
+│   ├── mis-pendientes.conf          ← Virtual Hosts del Reto 2 (puertos y mapeo)
+│   ├── mispendientes-local.conf     ← Dominio local con HTTPS (Reto 3)
+│   └── openssl-mispendientes.cnf    ← Datos del certificado SSL
+├── docker-compose.yml        ← Contenedor de PostgreSQL
+├── .env.example              ← Plantilla de variables de entorno
 ├── package.json
+├── INSTALL.md                ← Versiones e instrucciones de instalación
 └── README.md
 ```
 
@@ -160,12 +181,31 @@ Después de editar la configuración se aplica con `sudo apachectl restart`.
 
 ---
 
+## 4️⃣ Versión 2.0.0: base de datos, seguridad y documentos legales
+
+| Requisito | Implementación |
+|---|---|
+| Base de datos | PostgreSQL 17 en Docker; script [`db/init.sql`](db/init.sql) con tablas `materias` y `tareas`, llave foránea e índices |
+| *Framework* | Express.js 5 con API REST en `/api` y verificación de conexión en `/api/salud` |
+| *Plugins* | **Helmet** (encabezados de seguridad) y **express-validator** (validación de datos) |
+| Dominio local | `mispendientes.local` en `/etc/hosts` |
+| HTTPS | Certificado auto-firmado; Apache redirige el puerto 80 al 443 |
+| Encabezados | `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, etc. |
+| Documentos legales | [Aviso de Privacidad](src/aviso-privacidad.html) y [Términos y Condiciones](src/terminos.html), enlazados en el *footer* |
+
+Las versiones instaladas y los pasos para reproducir la configuración están en **[INSTALL.md](INSTALL.md)**.
+
+> Nota: las secciones 1 a 3 describen la `v1.0.0` (sitio estático). Desde la `v2.0.0` la app necesita el servidor Express para guardar los datos.
+
+---
+
 ## ▶️ Cómo ejecutar el proyecto
 
 ```bash
-git clone <URL-de-este-repositorio>
+git clone https://github.com/kattvi/mis-pendientes.git
 cd mis-pendientes
 npm install
-npm run build        # genera dist/
-npm run empaquetar   # genera el .zip
+cp .env.example .env   # y cambia la contraseña
+docker compose up -d   # base de datos
+npm start              # https://mispendientes.local (ver INSTALL.md)
 ```

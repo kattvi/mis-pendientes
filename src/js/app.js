@@ -1,10 +1,8 @@
 /* =========================================================
    Mis Pendientes - Lógica de la aplicación
-   Las tareas se guardan en el navegador (localStorage),
-   así que no se necesita base de datos ni servidor especial.
+   Desde la v2.0.0 las tareas se guardan en PostgreSQL a
+   través de la API REST del servidor Express (/api).
    ========================================================= */
-
-const CLAVE_ALMACENAMIENTO = 'mis-pendientes';
 
 // ---------- Referencias a los elementos de la página ----------
 const formulario = document.getElementById('formulario');
@@ -15,26 +13,54 @@ const lista = document.getElementById('lista');
 const mensajeVacio = document.getElementById('vacio');
 const resumen = document.getElementById('resumen');
 const botonesFiltro = document.querySelectorAll('.filtro');
+const avisoError = document.getElementById('aviso-error');
+const sugerenciasMateria = document.getElementById('sugerencias-materia');
 
 // ---------- Estado de la aplicación ----------
-let tareas = cargarTareas();
+let tareas = [];
 let filtroActual = 'todas';
 
-// ---------- Guardar y cargar del navegador ----------
-function cargarTareas() {
-  try {
-    const datos = localStorage.getItem(CLAVE_ALMACENAMIENTO);
-    return datos ? JSON.parse(datos) : [];
-  } catch (error) {
-    return [];
+// ---------- Comunicación con la API ----------
+async function api(ruta, opciones = {}) {
+  const respuesta = await fetch('api/' + ruta, {
+    headers: { 'Content-Type': 'application/json' },
+    ...opciones
+  });
+  if (!respuesta.ok) {
+    const datos = await respuesta.json().catch(() => ({}));
+    const detalle = datos.detalles ? datos.detalles.map(d => d.mensaje).join('. ') : datos.error;
+    throw new Error(detalle || 'Error ' + respuesta.status);
   }
+  return respuesta.status === 204 ? null : respuesta.json();
 }
 
-function guardarTareas() {
+function mostrarError(mensaje) {
+  avisoError.textContent = mensaje;
+  avisoError.hidden = !mensaje;
+}
+
+async function cargarTareas() {
   try {
-    localStorage.setItem(CLAVE_ALMACENAMIENTO, JSON.stringify(tareas));
+    tareas = await api('tareas');
+    mostrarError('');
   } catch (error) {
-    console.warn('No se pudieron guardar las tareas:', error);
+    mostrarError('No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.');
+  }
+  dibujar();
+}
+
+async function cargarMaterias() {
+  try {
+    const materias = await api('materias');
+    sugerenciasMateria.replaceChildren(
+      ...materias.map(m => {
+        const opcion = document.createElement('option');
+        opcion.value = m.nombre;
+        return opcion;
+      })
+    );
+  } catch (error) {
+    // Las sugerencias son opcionales: si fallan, la app sigue funcionando
   }
 }
 
@@ -56,30 +82,40 @@ function formatearFecha(fechaTexto) {
 }
 
 // ---------- Acciones sobre las tareas ----------
-function agregarTarea(titulo, materia, fecha) {
-  tareas.push({
-    id: Date.now(),
-    titulo: titulo,
-    materia: materia,
-    fecha: fecha,
-    hecha: false
+async function agregarTarea(titulo, materia, fecha) {
+  const nueva = await api('tareas', {
+    method: 'POST',
+    body: JSON.stringify({ titulo, materia, fecha })
   });
-  guardarTareas();
+  tareas.push(nueva);
+  dibujar();
+  if (materia) cargarMaterias();
+}
+
+async function alternarTarea(id) {
+  const tarea = tareas.find(t => t.id === id);
+  if (!tarea) return;
+  try {
+    const actualizada = await api('tareas/' + id, {
+      method: 'PATCH',
+      body: JSON.stringify({ hecha: !tarea.hecha })
+    });
+    Object.assign(tarea, actualizada);
+    mostrarError('');
+  } catch (error) {
+    mostrarError('No se pudo actualizar la tarea: ' + error.message);
+  }
   dibujar();
 }
 
-function alternarTarea(id) {
-  const tarea = tareas.find(t => t.id === id);
-  if (tarea) {
-    tarea.hecha = !tarea.hecha;
-    guardarTareas();
-    dibujar();
+async function borrarTarea(id) {
+  try {
+    await api('tareas/' + id, { method: 'DELETE' });
+    tareas = tareas.filter(t => t.id !== id);
+    mostrarError('');
+  } catch (error) {
+    mostrarError('No se pudo borrar la tarea: ' + error.message);
   }
-}
-
-function borrarTarea(id) {
-  tareas = tareas.filter(t => t.id !== id);
-  guardarTareas();
   dibujar();
 }
 
@@ -170,14 +206,23 @@ function dibujar() {
 }
 
 // ---------- Eventos ----------
-formulario.addEventListener('submit', evento => {
+formulario.addEventListener('submit', async evento => {
   evento.preventDefault();
   const titulo = inputTitulo.value.trim();
   if (!titulo) return;
 
-  agregarTarea(titulo, inputMateria.value.trim(), inputFecha.value);
-  formulario.reset();
-  inputTitulo.focus();
+  const boton = formulario.querySelector('button[type="submit"]');
+  boton.disabled = true;
+  try {
+    await agregarTarea(titulo, inputMateria.value.trim(), inputFecha.value);
+    mostrarError('');
+    formulario.reset();
+    inputTitulo.focus();
+  } catch (error) {
+    mostrarError('No se pudo guardar la tarea: ' + error.message);
+  } finally {
+    boton.disabled = false;
+  }
 });
 
 botonesFiltro.forEach(boton => {
@@ -189,7 +234,7 @@ botonesFiltro.forEach(boton => {
   });
 });
 
-// ---------- Service Worker: permite usar la app sin internet ----------
+// ---------- Service Worker: guarda la interfaz para abrirla más rápido ----------
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').catch(error => {
@@ -198,5 +243,6 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// Primer dibujo al abrir la app
-dibujar();
+// Primera carga al abrir la app
+cargarTareas();
+cargarMaterias();

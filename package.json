@@ -1,16 +1,31 @@
 {
   "name": "mis-pendientes",
-  "version": "1.0.0",
-  "description": "Aplicación web (PWA) para organizar tareas y fechas de entrega escolares.",
+  "version": "2.0.0",
+  "description": "Aplicación web (PWA) para organizar tareas escolares, con API en Express.js y base de datos PostgreSQL.",
   "private": true,
   "scripts": {
     "build": "node scripts/build.js",
-    "empaquetar": "npm run build && node scripts/empaquetar.js"
+    "empaquetar": "npm run build && node scripts/empaquetar.js",
+    "prestart": "npm run build",
+    "start": "node api/servidor.js",
+    "db:iniciar": "docker compose up -d",
+    "db:detener": "docker compose down"
   },
   "devDependencies": {
     "clean-css": "^5.3.3",
     "html-minifier-terser": "^7.2.0",
     "sharp": "^0.33.5",
-    "terser": "^5.36.0"
+    "terser": "^5.51.4"
+  },
+  "main": "api/servidor.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.3.0",
+    "pg": "^8.23.1"
   }
 }

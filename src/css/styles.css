@@ -14,6 +14,7 @@
   --color-exito: #16a34a;
   --color-alerta: #d97706;
   --color-peligro: #dc2626;
+  --color-enlace: #4338ca;
   --radio: 14px;
   --sombra: 0 2px 10px rgba(31, 35, 51, 0.06);
 }
@@ -26,6 +27,7 @@
     --color-texto: #eceef6;
     --color-texto-suave: #9aa0b8;
     --color-borde: #2c3042;
+    --color-enlace: #a5b4fc;
     --sombra: 0 2px 10px rgba(0, 0, 0, 0.3);
   }
 }
@@ -265,12 +267,86 @@ body {
   display: none;
 }
 
+/* ---------- Mensaje de error ---------- */
+.aviso-error {
+  background: var(--color-peligro);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+}
+
+.aviso-error[hidden] {
+  display: none;
+}
+
 /* ---------- Pie de página ---------- */
 .pie {
   text-align: center;
   font-size: 0.8rem;
   color: var(--color-texto-suave);
   padding: 16px;
+}
+
+.pie p {
+  margin: 0 0 6px;
+}
+
+.pie__enlaces {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.pie a {
+  color: var(--color-enlace);
+}
+
+/* ---------- Páginas legales (Aviso de Privacidad y Términos) ---------- */
+.legal {
+  padding: 20px;
+  line-height: 1.6;
+}
+
+.legal a {
+  color: var(--color-enlace);
+}
+
+.legal h2 {
+  font-size: 1.05rem;
+  margin: 22px 0 6px;
+}
+
+.legal h2:first-of-type {
+  margin-top: 0;
+}
+
+.legal p,
+.legal li {
+  font-size: 0.95rem;
+}
+
+.legal ul {
+  padding-left: 20px;
+}
+
+.legal__fecha {
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--color-enlace);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.volver:hover {
+  text-decoration: underline;
 }
 
 /* ---------- Pantallas pequeñas (celular) ---------- */

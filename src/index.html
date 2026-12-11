@@ -24,16 +24,20 @@
   </header>
 
   <main class="contenedor">
+    <!-- Mensaje cuando la API no responde -->
+    <p id="aviso-error" class="aviso-error" role="alert" hidden></p>
+
     <!-- Formulario para agregar una tarea nueva -->
     <form id="formulario" class="tarjeta formulario" autocomplete="off">
       <label class="campo">
         <span>Tarea</span>
-        <input type="text" id="titulo" placeholder="Ej. Entregar Reto 2" required maxlength="80">
+        <input type="text" id="titulo" placeholder="Ej. Entregar Reto 3" required maxlength="80">
       </label>
       <div class="formulario__fila">
         <label class="campo">
           <span>Materia</span>
-          <input type="text" id="materia" placeholder="Ej. Desarrollo Web" maxlength="40">
+          <input type="text" id="materia" placeholder="Ej. Desarrollo Web" maxlength="60" list="sugerencias-materia">
+          <datalist id="sugerencias-materia"></datalist>
         </label>
         <label class="campo">
           <span>Fecha de entrega</span>
@@ -60,7 +64,11 @@
   </main>
 
   <footer class="pie">
-    <p>Mis Pendientes v1.0.0 · Funciona sin internet</p>
+    <p>Mis Pendientes v2.0.0</p>
+    <nav class="pie__enlaces" aria-label="Documentos legales">
+      <a href="aviso-privacidad.html">Aviso de Privacidad</a>
+      <a href="terminos.html">Términos y Condiciones</a>
+    </nav>
   </footer>
 
   <script src="js/app.js"></script>

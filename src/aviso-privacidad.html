@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aviso de Privacidad de la aplicación Mis Pendientes.">
+  <meta name="theme-color" content="#4f46e5">
+  <title>Aviso de Privacidad · Mis Pendientes</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <img src="img/icono.svg" alt="" class="encabezado__logo" width="40" height="40">
+    <div>
+      <h1 class="encabezado__titulo">Aviso de Privacidad</h1>
+      <p class="encabezado__subtitulo">Mis Pendientes</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <a href="./" class="volver">← Volver a mis tareas</a>
+
+    <article class="tarjeta legal">
+      <p class="legal__fecha">Última actualización: 2 de diciembre de 2026</p>
+
+      <h2>1. Responsable</h2>
+      <p>Mis Pendientes es un proyecto escolar desarrollado por Verónica González como parte del módulo de Desarrollo de Aplicaciones Web y Móviles de la Universidad Virtual del Estado de Guanajuato (UVEG). La responsable del tratamiento de los datos es la desarrolladora del proyecto. Este aviso se emite conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
+
+      <h2>2. Datos que se recolectan</h2>
+      <ul>
+        <li><strong>Datos que tú escribes:</strong> el nombre de cada tarea, la materia y la fecha de entrega, así como si la marcaste como hecha.</li>
+        <li><strong>Datos técnicos:</strong> el servidor registra de forma automática la dirección IP, la fecha y hora de cada visita y la página solicitada (registros o <em>logs</em> de Apache).</li>
+      </ul>
+      <p>La aplicación <strong>no</strong> pide tu nombre, correo, teléfono ni datos personales sensibles, <strong>no</strong> usa cookies de rastreo y <strong>no</strong> incluye publicidad ni herramientas de analítica de terceros. Te pedimos no escribir datos personales dentro de tus tareas.</p>
+
+      <h2>3. Propósito del tratamiento</h2>
+      <ul>
+        <li>Guardar, mostrar y ordenar tus tareas y fechas de entrega.</li>
+        <li>Sugerir las materias que ya escribiste antes.</li>
+        <li>Detectar errores y mantener la seguridad del servidor (datos técnicos).</li>
+      </ul>
+      <p>Los datos no se venden, no se comparten con terceros y no se usan para fines distintos a los anteriores.</p>
+
+      <h2>4. Medidas de protección</h2>
+      <ul>
+        <li>Toda la comunicación viaja cifrada por <strong>HTTPS</strong> (TLS 1.2 o superior) y el navegador está obligado a usarlo mediante <strong>Strict-Transport-Security</strong>.</li>
+        <li>Una <strong>Política de Seguridad de Contenido</strong> (Content-Security-Policy) impide cargar código de otros sitios.</li>
+        <li>Las entradas se validan en el servidor y las consultas a la base de datos usan parámetros para evitar inyección SQL.</li>
+        <li>La base de datos PostgreSQL solo acepta conexiones desde el propio equipo y sus credenciales no se publican en el repositorio.</li>
+      </ul>
+
+      <h2>5. Conservación y eliminación</h2>
+      <p>Tus tareas se conservan hasta que las borres con el botón «×». Al borrarlas se eliminan de la base de datos de forma definitiva.</p>
+
+      <h2>6. Derechos ARCO</h2>
+      <p>Puedes solicitar el Acceso, Rectificación, Cancelación u Oposición al tratamiento de tus datos abriendo una solicitud (<em>Issue</em>) en el repositorio del proyecto: <a href="https://github.com/kattvi/mis-pendientes/issues" rel="noopener">github.com/kattvi/mis-pendientes</a>. También puedes editar o borrar tus tareas directamente en la aplicación.</p>
+
+      <h2>7. Cambios a este aviso</h2>
+      <p>Cualquier cambio a este Aviso de Privacidad se publicará en esta misma página con su nueva fecha de actualización.</p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <p>Mis Pendientes v2.0.0</p>
+    <nav class="pie__enlaces" aria-label="Documentos legales">
+      <a href="aviso-privacidad.html" aria-current="page">Aviso de Privacidad</a>
+      <a href="terminos.html">Términos y Condiciones</a>
+    </nav>
+  </footer>
+</body>
+</html>

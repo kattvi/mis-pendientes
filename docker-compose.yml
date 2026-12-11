@@ -1,0 +1,30 @@
+# =========================================================
+#  docker-compose.yml - Base de datos PostgreSQL para Mis Pendientes
+#  Uso:  docker compose up -d
+#  Las credenciales se leen del archivo .env (ver .env.example)
+# =========================================================
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: mis-pendientes-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NOMBRE}
+      POSTGRES_USER: ${DB_USUARIO}
+      POSTGRES_PASSWORD: ${DB_CLAVE}
+    ports:
+      # Solo escucha en la propia computadora (127.0.0.1), no en la red
+      - "127.0.0.1:${DB_PUERTO:-5432}:5432"
+    volumes:
+      # Los datos se guardan en un volumen para no perderlos al reiniciar
+      - datos-postgres:/var/lib/postgresql/data
+      # Script de inicialización: crea tablas, índices y relaciones
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USUARIO} -d ${DB_NOMBRE}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  datos-postgres:

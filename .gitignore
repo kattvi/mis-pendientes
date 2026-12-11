@@ -6,3 +6,9 @@ node_modules/
 
 # Archivos del sistema macOS
 .DS_Store
+
+# Variables de entorno con contraseñas (copiar desde .env.example)
+.env
+
+# Certificado y llave privada SSL (se generan en cada equipo)
+certificados/

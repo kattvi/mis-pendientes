@@ -12,7 +12,7 @@
   --color-texto-suave: #6b7085;
   --color-borde: #e2e4ef;
   --color-exito: #16a34a;
-  --color-alerta: #d97706;
+  --color-alerta: #b45309; /* contraste 5:1 con texto blanco (WCAG AA) */
   --color-peligro: #dc2626;
   --color-enlace: #4338ca;
   --radio: 14px;

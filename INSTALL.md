@@ -1,4 +1,4 @@
-# 🛠️ INSTALL – Mis Pendientes v2.0.0
+# 🛠️ INSTALL – Mis Pendientes v2.1.0
 
 Instrucciones para reproducir la configuración completa de **Mis Pendientes** en un entorno local:
 base de datos **PostgreSQL**, servidor **Express.js**, dominio local **https://mispendientes.local** con certificado SSL/TLS y encabezados de seguridad.
@@ -97,7 +97,7 @@ npm start
 
 ```
 ✅ Conectado a PostgreSQL 17.12 · base "mis_pendientes" · 2 tablas
-🚀 Mis Pendientes v2.0.0 en http://localhost:3000
+🚀 Mis Pendientes v2.1.0 en http://localhost:3000
 ```
 
 Comprobar la conexión con la base de datos: <http://localhost:3000/api/salud>

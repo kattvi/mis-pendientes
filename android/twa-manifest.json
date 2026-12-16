@@ -1,0 +1,42 @@
+{
+  "packageId": "io.github.kattvi.mispendientes",
+  "host": "mispendientes.local",
+  "name": "Mis Pendientes",
+  "launcherName": "Pendientes",
+  "display": "standalone",
+  "themeColor": "#4F46E5",
+  "themeColorDark": "#12141C",
+  "navigationColor": "#4F46E5",
+  "navigationColorDark": "#12141C",
+  "navigationDividerColor": "#00000000",
+  "navigationDividerColorDark": "#00000000",
+  "backgroundColor": "#F4F5FB",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://raw.githubusercontent.com/kattvi/mis-pendientes/main/src/img/icono-512.png",
+  "maskableIconUrl": "https://raw.githubusercontent.com/kattvi/mis-pendientes/main/src/img/icono-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./mispendientes-subida.keystore",
+    "alias": "mispendientes"
+  },
+  "appVersionName": "2.1.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://mispendientes.local/",
+  "minSdkVersion": 24,
+  "orientation": "default",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "appVersion": "2.1.0"
+}

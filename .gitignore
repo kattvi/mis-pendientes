@@ -12,3 +12,13 @@ node_modules/
 
 # Certificado y llave privada SSL (se generan en cada equipo)
 certificados/
+
+# Android (Bubblewrap): llave de firma, paquetes compilados y archivos temporales
+*.keystore
+*.aab
+*.apk
+*.idsig
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
